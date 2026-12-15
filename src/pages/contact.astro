@@ -1,0 +1,282 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import { studio } from '../data/studio';
+import { filAriane } from '../lib/schema';
+
+const formulaireActif = studio.web3formsCle !== 'A_REMPLACER';
+const pageContact = {
+  '@type': 'ContactPage',
+  name: 'Contacter Asymétrie',
+  url: `${studio.url}/contact/`,
+  about: { '@id': `${studio.url}/#studio` },
+};
+---
+
+<Base
+  titre="Contact · Asymétrie, architecte d'intérieur à Grenoble"
+  description="Contactez Robin Morard-Lacroix, architecte d'intérieur à Grenoble : 06 33 34 63 57, rml@asymetrie-architecture.com, 19 rue Colonel Dumont. Premier rendez-vous gratuit."
+  schema={[pageContact, filAriane([{ nom: 'Accueil', url: '/' }, { nom: 'Contact', url: '/contact/' }])]}
+>
+  <EnTetePage
+    surtitre="Contact"
+    titre="Parlons de votre projet"
+    chapeau="Projet concret ou simple réflexion, décrivez-le en quelques lignes : je vous recontacte pour en parler. Le premier rendez-vous est gratuit et sans engagement."
+  />
+
+  <section class="section">
+    <div class="large colonnes">
+      <div class="coordonnees">
+        <h2 class="visually-hidden">Coordonnées</h2>
+        <div>
+          <h3>Téléphone</h3>
+          <p><a href={`tel:${studio.telephoneIntl}`}>{studio.telephone}</a><br /><span class="discret">{studio.horairesTelephone}</span></p>
+        </div>
+        <div>
+          <h3>Email</h3>
+          <p><a href={`mailto:${studio.email}`}>{studio.email}</a></p>
+        </div>
+        <div>
+          <h3>Bureaux</h3>
+          <address>
+            {studio.adresse.rue}<br />
+            {studio.adresse.codePostal} {studio.adresse.ville}
+          </address>
+          <p class="discret">Je vous reçois sur rendez-vous.</p>
+        </div>
+        <div>
+          <h3>Zone d'intervention</h3>
+          <p>{studio.zone}.</p>
+        </div>
+      </div>
+
+      <form class="formulaire" id="formulaire" action="https://api.web3forms.com/submit" method="POST" data-actif={formulaireActif ? 'oui' : 'non'}>
+        <h2>Demande de renseignements</h2>
+        <input type="hidden" name="access_key" value={studio.web3formsCle} />
+        <input type="hidden" name="subject" value="Nouvelle demande depuis le site Asymétrie" />
+        <input type="hidden" name="from_name" value="Site Asymétrie" />
+        <input type="hidden" name="redirect" value={`${studio.url}/merci/`} />
+        <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="deux">
+          <label>
+            <span>Nom et prénom</span>
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <label>
+            <span>Commune du projet</span>
+            <input type="text" name="commune" autocomplete="address-level2" />
+          </label>
+        </div>
+        <div class="deux">
+          <label>
+            <span>Email</span>
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label>
+            <span>Téléphone <em>(facultatif)</em></span>
+            <input type="tel" name="telephone" autocomplete="tel" />
+          </label>
+        </div>
+        <fieldset>
+          <legend>Votre projet</legend>
+          <div class="choix">
+            <label><input type="radio" name="type_de_projet" value="Rénovation d'appartement" required /> Rénovation d'appartement</label>
+            <label><input type="radio" name="type_de_projet" value="Rénovation de maison" /> Rénovation de maison</label>
+            <label><input type="radio" name="type_de_projet" value="Mobilier sur mesure" /> Mobilier sur mesure</label>
+            <label><input type="radio" name="type_de_projet" value="Autre" /> Autre</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Où en êtes-vous ?</legend>
+          <div class="choix">
+            <label><input type="radio" name="avancement" value="Projet concret" required /> Un projet concret</label>
+            <label><input type="radio" name="avancement" value="Réflexion en cours" /> Une réflexion en cours</label>
+          </div>
+        </fieldset>
+        <label>
+          <span>En quelques lignes</span>
+          <textarea name="message" rows="5" required placeholder="Le lieu, ce que vous aimeriez changer, vos questions…"></textarea>
+        </label>
+        <p class="rgpd">
+          Vos informations servent uniquement à vous répondre. Elles ne sont ni revendues ni utilisées à d'autres fins.
+          <a href="/mentions-legales/#donnees">En savoir plus</a>.
+        </p>
+        <button type="submit" class="bouton plein">Envoyer</button>
+        <p class="etat" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#formulaire');
+  const etat = form?.querySelector<HTMLParagraphElement>('.etat');
+  const email = 'rml@asymetrie-architecture.com';
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!etat) return;
+    const donnees = new FormData(form);
+
+    // Formulaire pas encore relié au service d'envoi : on ouvre la messagerie à la place.
+    if (form.dataset.actif !== 'oui') {
+      const corps = [...donnees.entries()]
+        .filter(([cle]) => !['access_key', 'subject', 'from_name', 'redirect', 'botcheck'].includes(cle))
+        .map(([cle, valeur]) => `${cle.replace(/_/g, ' ')} : ${valeur}`)
+        .join('\n');
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent('Demande depuis le site')}&body=${encodeURIComponent(corps)}`;
+      return;
+    }
+
+    etat.textContent = 'Envoi en cours…';
+    try {
+      const reponse = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: donnees,
+      });
+      const resultat = await reponse.json();
+      if (resultat.success) {
+        form.reset();
+        etat.textContent = 'Merci, votre demande est bien envoyée. Je vous recontacte rapidement.';
+      } else {
+        throw new Error(resultat.message);
+      }
+    } catch {
+      etat.innerHTML = `L'envoi n'a pas fonctionné. Vous pouvez m'écrire directement à <a href="mailto:${email}">${email}</a>.`;
+    }
+  });
+</script>
+
+<style>
+  .section {
+    padding-top: 0;
+  }
+  .colonnes {
+    display: grid;
+    grid-template-columns: 0.8fr 1.4fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .coordonnees > div {
+    border-top: 1px solid var(--trait);
+    padding-block: 1.3rem;
+  }
+  .coordonnees h3 {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 0.4rem;
+  }
+  .coordonnees p,
+  address {
+    margin: 0;
+    font-style: normal;
+  }
+  .discret {
+    font-size: 0.92rem;
+    color: var(--gris);
+  }
+  .formulaire {
+    background: #fbf9f5;
+    border: 1px solid var(--trait);
+    padding: clamp(1.5rem, 4vw, 3rem);
+    display: grid;
+    gap: 1.3rem;
+  }
+  .formulaire h2 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+  .deux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3rem;
+  }
+  label > span,
+  legend {
+    display: block;
+    font-family: var(--titres);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 0.45rem;
+  }
+  em {
+    text-transform: none;
+    letter-spacing: 0;
+    font-style: normal;
+  }
+  input[type='text'],
+  input[type='email'],
+  input[type='tel'],
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--encre);
+    background: #fff;
+    border: 1px solid var(--trait);
+    border-radius: 0;
+    padding: 0.8rem 0.9rem;
+  }
+  input:focus,
+  textarea:focus {
+    outline: 2px solid var(--sarcelle);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .choix {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .choix label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--trait);
+    background: #fff;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.98rem;
+    cursor: pointer;
+  }
+  .choix label:has(input:checked) {
+    border-color: var(--encre);
+    background: var(--pierre);
+  }
+  .choix input {
+    accent-color: var(--sarcelle-fonce);
+  }
+  .rgpd {
+    font-size: 0.88rem;
+    color: var(--gris);
+    margin: 0;
+  }
+  .formulaire .bouton {
+    justify-self: start;
+  }
+  .etat {
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .colonnes {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .deux {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

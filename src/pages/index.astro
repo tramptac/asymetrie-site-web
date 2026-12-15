@@ -1,0 +1,377 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import ProjetCarte from '../components/ProjetCarte.astro';
+import AppelContact from '../components/AppelContact.astro';
+import bois from '../assets/bois-brule.jpg';
+import { etapes } from '../data/studio';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre).slice(0, 6);
+
+const principes = [
+  {
+    titre: "Révéler l'existant",
+    texte:
+      'Une rénovation, même globale, commence par comprendre le lieu : ses volumes, sa lumière, ses matériaux. On garde ce qui fait son caractère et on transforme le reste.',
+  },
+  {
+    titre: 'Le soin du détail',
+    texte:
+      'Assemblages, finitions, mobilier sur mesure : chaque détail est dessiné, puis vérifié sur le chantier. Des matériaux bruts et chaleureux, surtout bien mis en œuvre.',
+  },
+  {
+    titre: 'Un seul interlocuteur',
+    texte:
+      "De l'esquisse à la réception des travaux, vous avez affaire à la même personne, entourée d'une équipe fidèle d'artisans locaux.",
+  },
+];
+---
+
+<Base
+  titre="Architecte d'intérieur à Grenoble · Asymétrie, Robin Morard-Lacroix"
+  description="Asymétrie, studio d'architecture d'intérieur à Grenoble : rénovation d'appartements et de maisons, de l'esquisse au suivi de chantier, et mobilier sur mesure. Premier rendez-vous gratuit."
+  enteteSurFond
+>
+  <section class="ouverture sombre">
+    <Image src={bois} alt="" class="fond" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="large contenu">
+      <Logo sombre grand />
+      <h1><span class="visually-hidden">Asymétrie, </span>Architecture d'intérieur à Grenoble</h1>
+      <p class="accroche">
+        Rénovation d'appartements et de maisons, mobilier sur mesure. Une architecture contemporaine, des matériaux bruts et
+        le respect de l'existant.
+      </p>
+      <div class="boutons">
+        <a class="bouton plein" href="/projets/">Voir les projets</a>
+        <a class="bouton" href="/contact/">Parler de votre projet</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="studio-titre">
+    <div class="large intro">
+      <div>
+        <p class="surtitre">Le studio</p>
+        <h2 id="studio-titre">Comprendre un lieu avant de le transformer</h2>
+      </div>
+      <div class="texte-courant">
+        <p class="chapeau">
+          Asymétrie est le studio d'architecture d'intérieur de Robin Morard-Lacroix, à Grenoble. Je conçois et je suis
+          des rénovations d'appartements et de maisons, du premier croquis à la réception du chantier.
+        </p>
+        <p>
+          J'aime les lieux anciens à révéler, les contraintes à résoudre et les problèmes que l'on croit sans solution.
+          Mon objectif : un intérieur contemporain, pensé dans ses moindres détails, et le plaisir de le construire
+          ensemble.
+        </p>
+        <a class="lien-fleche" href="/le-studio/">Découvrir le studio</a>
+      </div>
+    </div>
+    <ul class="large principes">
+      {
+        principes.map((p, i) => (
+          <li>
+            <span class="numero">0{i + 1}</span>
+            <h3>{p.titre}</h3>
+            <p>{p.texte}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="projets-titre">
+    <div class="large">
+      <div class="titre-ligne">
+        <div>
+          <p class="surtitre">Projets</p>
+          <h2 id="projets-titre">Réalisations</h2>
+        </div>
+        <a class="lien-fleche" href="/projets/">Tous les projets</a>
+      </div>
+      <ul class="grille-projets">
+        {
+          projets.map((p) => (
+            <li>
+              <ProjetCarte projet={p} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section sombre" aria-labelledby="methode-titre">
+    <div class="large">
+      <p class="surtitre">Méthode</p>
+      <h2 id="methode-titre">De la première visite à la réception du chantier</h2>
+      <ol class="etapes">
+        {
+          etapes.map((e) => (
+            <li>
+              <h3>{e.titre}</h3>
+              {e.duree && <p>{e.duree}</p>}
+            </li>
+          ))
+        }
+      </ol>
+      <a class="lien-fleche" href="/methode/">Le déroulé en détail</a>
+    </div>
+  </section>
+
+  <section class="section pierre" aria-labelledby="honoraires-titre">
+    <div class="large honoraires">
+      <div>
+        <p class="surtitre">Honoraires</p>
+        <h2 id="honoraires-titre">Des honoraires annoncés dès le départ</h2>
+        <p>Chaque mission fait l'objet d'une proposition détaillée, signée avant tout démarrage.</p>
+        <a class="lien-fleche" href="/honoraires/">Voir les honoraires</a>
+      </div>
+      <dl class="chiffres">
+        <div>
+          <dt>Premier rendez-vous</dt>
+          <dd>Gratuit</dd>
+        </div>
+        <div>
+          <dt>Esquisse, au forfait</dt>
+          <dd>800 à 2 500 € HT</dd>
+        </div>
+        <div>
+          <dt>Mission complète</dt>
+          <dd>10 à 15 % des travaux HT</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="robin-titre">
+    <div class="large robin">
+      <div class="portrait" aria-hidden="true"><span>Portrait à venir</span></div>
+      <div class="texte-courant">
+        <p class="surtitre">Qui suis-je</p>
+        <h2 id="robin-titre">Robin Morard-Lacroix</h2>
+        <p>
+          Diplômé de l'École nationale supérieure d'architecture de Grenoble en 2015, habilité à la maîtrise d'œuvre en
+          mon nom propre (HMONP) en 2018, j'ai travaillé plus de trois ans en agence d'architecture à Grenoble avant de
+          fonder Asymétrie en 2021. Cette expérience du bâtiment, je la mets aujourd'hui au service de l'intérieur.
+        </p>
+        <a class="lien-fleche" href="/le-studio/">Mon parcours</a>
+      </div>
+    </div>
+  </section>
+
+  <AppelContact />
+</Base>
+
+<style>
+  .ouverture {
+    position: relative;
+    min-height: min(100svh, 980px);
+    display: grid;
+    align-items: end;
+    padding-block: 9rem clamp(3rem, 8vw, 6rem);
+    overflow: hidden;
+    background: var(--noir);
+  }
+  .fond {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ouverture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(8, 8, 8, 0.55) 0%, rgba(8, 8, 8, 0.15) 40%, rgba(8, 8, 8, 0.85) 100%);
+  }
+  .contenu {
+    position: relative;
+    z-index: 2;
+  }
+  h1 {
+    font-family: var(--titres);
+    font-size: clamp(0.85rem, 0.8rem + 0.3vw, 1rem);
+    font-weight: 450;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    margin: 2.6rem 0 1.2rem;
+    color: #f2eee7;
+  }
+  .accroche {
+    max-width: 38ch;
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+    line-height: 1.5;
+    color: #ddd7cd;
+  }
+
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .principes {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .principes li {
+    border-top: 1px solid var(--trait);
+    padding-top: 1.5rem;
+  }
+  .numero {
+    font-family: var(--titres);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--sarcelle-fonce);
+  }
+  .principes h3 {
+    margin-top: 0.8rem;
+  }
+  .principes p {
+    color: var(--gris);
+    margin: 0;
+  }
+
+  .titre-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .grille-projets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(2rem, 3vw, 3rem) clamp(1.2rem, 2.5vw, 2.2rem);
+  }
+
+  .etapes {
+    list-style: none;
+    counter-reset: etape;
+    padding: 0;
+    margin: 3rem 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 2rem;
+  }
+  .etapes li {
+    counter-increment: etape;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    padding-top: 1.3rem;
+  }
+  .etapes li::before {
+    content: '0' counter(etape);
+    font-family: var(--titres);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--sarcelle);
+  }
+  .etapes h3 {
+    margin: 0.6rem 0 0.3rem;
+  }
+  .etapes p {
+    margin: 0;
+    color: #b9b2a6;
+    font-size: 0.98rem;
+  }
+
+  .honoraires {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .chiffres {
+    margin: 0;
+    display: grid;
+    gap: 0;
+  }
+  .chiffres div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-block: 1.3rem;
+    border-bottom: 1px solid var(--trait);
+  }
+  .chiffres div:first-child {
+    border-top: 1px solid var(--trait);
+  }
+  dt {
+    font-family: var(--titres);
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  dd {
+    margin: 0;
+    font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+    text-align: right;
+  }
+
+  .robin {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .portrait {
+    aspect-ratio: 4 / 5;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 22px, rgba(0, 0, 0, 0.035) 22px 23px),
+      var(--pierre);
+    display: grid;
+    place-items: center;
+  }
+  .portrait span {
+    font-family: var(--titres);
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  @media (max-width: 900px) {
+    .intro,
+    .honoraires,
+    .robin {
+      grid-template-columns: 1fr;
+    }
+    .principes,
+    .etapes {
+      grid-template-columns: 1fr;
+    }
+    .grille-projets {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .portrait {
+      max-width: 22rem;
+    }
+  }
+  @media (max-width: 560px) {
+    .grille-projets {
+      grid-template-columns: 1fr;
+    }
+    .chiffres div {
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+    dd {
+      text-align: left;
+    }
+  }
+</style>

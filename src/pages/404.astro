@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+---
+
+<Base titre="Page introuvable · Asymétrie" description="Cette page n'existe pas ou a été déplacée." indexer={false}>
+  <EnTetePage surtitre="Erreur 404" titre="Cette page n'existe pas" chapeau="Elle a peut-être été déplacée lors de la refonte du site.">
+    <div class="boutons">
+      <a class="bouton plein" href="/projets/">Voir les projets</a>
+      <a class="bouton" href="/">Retour à l'accueil</a>
+    </div>
+  </EnTetePage>
+</Base>

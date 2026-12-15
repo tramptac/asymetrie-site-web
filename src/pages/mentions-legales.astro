@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import { studio } from '../data/studio';
+---
+
+<Base titre="Mentions légales · Asymétrie" description="Mentions légales et politique de confidentialité du site d'Asymétrie, architecture d'intérieur à Grenoble.">
+  <EnTetePage surtitre="Informations" titre="Mentions légales" />
+  <section class="section">
+    <div class="large texte-courant">
+      <h2>Éditeur du site</h2>
+      <p>
+        {studio.personne}, entreprise individuelle exerçant sous le nom commercial « {studio.denomination} »<br />
+        {studio.adresse.rue}, {studio.adresse.codePostal} {studio.adresse.ville}<br />
+        SIREN : {studio.siren}<br />
+        TVA intracommunautaire : {studio.tva}<br />
+        Téléphone : {studio.telephone} · Email : <a href={`mailto:${studio.email}`}>{studio.email}</a>
+      </p>
+      <p>Directeur de la publication : {studio.personne}.</p>
+      <p>
+        {studio.personne} est titulaire du diplôme d'État d'architecte et de l'habilitation à la maîtrise d'œuvre en son
+        nom propre (HMONP). Il n'est pas inscrit au tableau de l'Ordre des architectes et exerce l'activité
+        d'architecte d'intérieur.
+      </p>
+
+      <h2>Hébergement</h2>
+      <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis · cloudflare.com</p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>
+        Les textes, plans, croquis et photographies présentés sur ce site sont la propriété de {studio.personne}, sauf
+        mention contraire. Toute reproduction sans autorisation est interdite.
+      </p>
+
+      <h2 id="donnees">Données personnelles</h2>
+      <p>
+        Les informations envoyées par le formulaire de contact (nom, email, téléphone, commune et description du
+        projet) servent uniquement à répondre à votre demande. Elles sont transmises par email via le service Web3Forms
+        et ne sont ni revendues ni utilisées à des fins publicitaires. Elles sont conservées au maximum trois ans après
+        notre dernier échange, sauf si un contrat est conclu.
+      </p>
+      <p>
+        Vous pouvez à tout moment demander l'accès, la rectification ou la suppression de vos données en écrivant à
+        <a href={`mailto:${studio.email}`}>{studio.email}</a>. Vous pouvez aussi adresser une réclamation à la CNIL
+        (cnil.fr).
+      </p>
+
+      <h2>Cookies</h2>
+      <p>Ce site n'utilise aucun cookie publicitaire ni de mesure d'audience.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .section {
+    padding-top: 0;
+  }
+  .texte-courant h2:first-child {
+    margin-top: 0;
+  }
+</style>

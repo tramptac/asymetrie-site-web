@@ -1,0 +1,166 @@
+---
+import Logo from './Logo.astro';
+
+interface Props {
+  surFond?: boolean; // en-tête transparent posé sur l'image d'accueil
+}
+const { surFond = false } = Astro.props;
+const chemin = Astro.url.pathname;
+const liens = [
+  { href: '/projets/', texte: 'Projets' },
+  { href: '/le-studio/', texte: 'Le studio' },
+  { href: '/methode/', texte: 'Méthode' },
+  { href: '/honoraires/', texte: 'Honoraires' },
+  { href: '/questions-frequentes/', texte: 'Questions' },
+];
+---
+
+<header class:list={['entete', { surFond }]}>
+  <div class="large barre">
+    <a href="/" class="accueil" aria-label="Asymétrie, retour à l'accueil">
+      <Logo sombre={surFond} />
+    </a>
+    <button class="menu-bouton" aria-expanded="false" aria-controls="menu-principal">
+      <span class="visually-hidden">Menu</span>
+      <span class="trait"></span><span class="trait"></span>
+    </button>
+    <nav id="menu-principal" aria-label="Navigation principale">
+      <ul>
+        {
+          liens.map((l) => (
+            <li>
+              <a href={l.href} aria-current={chemin.startsWith(l.href) ? 'page' : undefined}>
+                {l.texte}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="/contact/" class="contact" aria-current={chemin.startsWith('/contact/') ? 'page' : undefined}>Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const bouton = document.querySelector<HTMLButtonElement>('.menu-bouton');
+  const entete = document.querySelector('.entete');
+  bouton?.addEventListener('click', () => {
+    const ouvert = bouton.getAttribute('aria-expanded') === 'true';
+    bouton.setAttribute('aria-expanded', String(!ouvert));
+    entete?.classList.toggle('ouvert', !ouvert);
+  });
+</script>
+
+<style>
+  .entete {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid var(--trait);
+    background: var(--papier);
+  }
+  .entete.surFond {
+    position: absolute;
+    inset: 0 0 auto 0;
+    background: transparent;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+  }
+  .barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 5.5rem;
+    gap: 2rem;
+  }
+  .accueil {
+    text-decoration: none;
+    display: inline-flex;
+  }
+  nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 2.4rem);
+    align-items: center;
+  }
+  nav a {
+    font-family: var(--titres);
+    font-size: 0.8rem;
+    font-weight: 450;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--encre);
+    padding-block: 0.4rem;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    border-bottom-color: currentColor;
+  }
+  nav a.contact {
+    border: 1px solid currentColor;
+    padding: 0.65rem 1.1rem;
+  }
+  .surFond nav a {
+    color: #f2eee7;
+  }
+  .menu-bouton {
+    display: none;
+    background: none;
+    border: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.6rem;
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: center;
+    gap: 7px;
+  }
+  .trait {
+    display: block;
+    height: 1px;
+    background: var(--encre);
+    transition: transform 0.2s;
+  }
+  .surFond .trait {
+    background: #f2eee7;
+  }
+
+  @media (max-width: 960px) {
+    .menu-bouton {
+      display: flex;
+    }
+    nav {
+      display: none;
+      position: absolute;
+      inset: 100% 0 auto 0;
+      background: var(--charbon);
+      padding: 1.5rem 1.25rem 2rem;
+    }
+    .ouvert nav {
+      display: block;
+    }
+    nav ul {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.4rem;
+    }
+    nav a,
+    .surFond nav a {
+      color: #f2eee7;
+      font-size: 0.95rem;
+      display: inline-block;
+      padding-block: 0.6rem;
+    }
+    nav a.contact {
+      margin-top: 0.8rem;
+    }
+    .ouvert .trait:first-child {
+      transform: translateY(4px) rotate(45deg);
+    }
+    .ouvert .trait:last-child {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+  }
+</style>

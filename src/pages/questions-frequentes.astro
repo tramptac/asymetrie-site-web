@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import AppelContact from '../components/AppelContact.astro';
+import { faq } from '../data/studio';
+import { filAriane, questions } from '../lib/schema';
+---
+
+<Base
+  titre="Questions fréquentes sur l'architecture d'intérieur · Asymétrie, Grenoble"
+  description="Prix d'un architecte d'intérieur, différence avec un architecte ou un décorateur, autorisations, durée d'une rénovation, artisans : les réponses d'Asymétrie, à Grenoble."
+  schema={[questions(), filAriane([{ nom: 'Accueil', url: '/' }, { nom: 'Questions fréquentes', url: '/questions-frequentes/' }])]}
+>
+  <EnTetePage surtitre="Questions fréquentes" titre="Vos questions, mes réponses" chapeau="Les questions que l'on me pose le plus souvent avant de se lancer dans un projet de rénovation." />
+
+  <section class="section">
+    <div class="large">
+      <div class="faq">
+        {
+          faq.map((f) => (
+            <div class="question">
+              <h2>{f.q}</h2>
+              <p>{f.r}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <AppelContact titre="Une autre question ?" texte="Posez-la directement : par téléphone, par email ou avec le formulaire de contact." />
+</Base>
+
+<style>
+  .section {
+    padding-top: 0;
+  }
+  .question {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(1rem, 4vw, 4rem);
+    padding-block: 2rem;
+    border-top: 1px solid var(--trait);
+  }
+  .question h2 {
+    font-size: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+    font-weight: 400;
+    margin: 0;
+  }
+  .question p {
+    margin: 0;
+    max-width: 62ch;
+  }
+  @media (max-width: 800px) {
+    .question {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

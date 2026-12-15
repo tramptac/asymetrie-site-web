@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+import ProjetCarte from '../../components/ProjetCarte.astro';
+import AppelContact from '../../components/AppelContact.astro';
+import { filAriane } from '../../lib/schema';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+
+<Base
+  titre="Projets de rénovation et d'architecture d'intérieur à Grenoble · Asymétrie"
+  description="Rénovations d'appartements et de maisons, aménagements et mobilier sur mesure réalisés par Asymétrie, architecte d'intérieur à Grenoble : avant, croquis, après."
+  schema={[filAriane([{ nom: 'Accueil', url: '/' }, { nom: 'Projets', url: '/projets/' }])]}
+>
+  <EnTetePage
+    surtitre="Projets"
+    titre="Rénovations et aménagements"
+    chapeau="Appartements, maisons et mobilier sur mesure, à Grenoble et dans ses environs. Pour chaque projet : l'existant, les croquis et le résultat."
+  />
+  <section class="section">
+    <ul class="large grille">
+      {
+        projets.map((p) => (
+          <li>
+            <ProjetCarte projet={p} titreNiveau="h2" />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+  <AppelContact titre="Un projet similaire ?" />
+</Base>
+
+<style>
+  .section {
+    padding-top: 0;
+  }
+  .grille {
+    list-style: none;
+    padding: 0;
+    margin-block: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.2rem, 2.5vw, 2.2rem);
+  }
+  @media (max-width: 900px) {
+    .grille {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 560px) {
+    .grille {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

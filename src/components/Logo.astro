@@ -1,0 +1,66 @@
+---
+// Logo typographique provisoire, fidèle au logo actuel :
+// grand « A » bleu-vert commun à ASYMETRIE et à « Architecture d'intérieur ».
+// À remplacer par le fichier vectoriel d'origine quand Robin l'aura retrouvé (src/assets/logo.svg).
+interface Props {
+  sombre?: boolean;
+  grand?: boolean;
+}
+const { sombre = false, grand = false } = Astro.props;
+---
+
+<span class:list={['logo', { inverse: sombre, grand }]} aria-label="Asymétrie, architecture d'intérieur">
+  <span class="a" aria-hidden="true">A</span>
+  <span class="haut" aria-hidden="true">SYMETRIE</span>
+  <span class="bas" aria-hidden="true">rchitecture d'intérieur</span>
+</span>
+
+<style>
+  .logo {
+    --t: 1;
+    display: inline-grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: auto auto;
+    align-items: end;
+    column-gap: calc(0.02em * var(--t));
+    font-family: var(--titres);
+    color: var(--encre);
+    line-height: 1;
+    font-size: calc(1.55rem * var(--t));
+  }
+  .grand {
+    --t: 2.6;
+  }
+  .a {
+    grid-row: 1 / span 2;
+    font-weight: 250;
+    font-size: 2.05em;
+    line-height: 0.74;
+    color: var(--sarcelle);
+    margin-right: -0.04em;
+  }
+  .haut {
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    margin-right: -0.22em;
+  }
+  .bas {
+    font-size: 0.36em;
+    letter-spacing: 0.24em;
+    color: var(--gris);
+    padding-top: 0.35em;
+    align-self: start;
+    white-space: nowrap;
+  }
+  .inverse {
+    color: #f2eee7;
+  }
+  .inverse .bas {
+    color: #b9b2a6;
+  }
+  @media (max-width: 420px) {
+    .grand {
+      --t: 1.75;
+    }
+  }
+</style>

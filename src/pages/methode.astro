@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import AppelContact from '../components/AppelContact.astro';
+import { etapes } from '../data/studio';
+import { filAriane } from '../lib/schema';
+
+const deroule = {
+  '@type': 'HowTo',
+  name: "Le déroulé d'un projet de rénovation avec un architecte d'intérieur",
+  step: etapes.map((e, i) => ({
+    '@type': 'HowToStep',
+    position: i + 1,
+    name: e.titre,
+    text: `${e.texte} Ce que vous recevez : ${e.recu}`,
+  })),
+};
+---
+
+<Base
+  titre="Comment se passe un projet avec un architecte d'intérieur · Asymétrie, Grenoble"
+  description="Premier rendez-vous gratuit, relevé et esquisse, avant-projet, consultation des entreprises, chantier, réception : chaque étape d'un projet avec Asymétrie, et ce que vous recevez."
+  schema={[deroule, filAriane([{ nom: 'Accueil', url: '/' }, { nom: 'Méthode', url: '/methode/' }])]}
+>
+  <EnTetePage
+    surtitre="Méthode"
+    titre="Comment se passe un projet"
+    chapeau="Six étapes, de la première rencontre à la réception des travaux. À chaque étape, vous savez ce qui se passe et ce que vous recevez."
+  />
+
+  <section class="section">
+    <ol class="large etapes">
+      {
+        etapes.map((e, i) => (
+          <li>
+            <div class="repere">
+              <span class="numero">0{i + 1}</span>
+              {e.duree && <span class="duree">{e.duree}</span>}
+            </div>
+            <div class="corps">
+              <h2>{e.titre}</h2>
+              <p>{e.texte}</p>
+              <p class="recu">
+                <strong>Ce que vous recevez</strong>
+                {e.recu}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="large note">
+      <p>
+        Vous pouvez aussi me confier uniquement l'esquisse : relevé, plans de l'existant et propositions d'aménagement.
+        La mission peut ensuite être prolongée, au cas par cas. Les durées sont indicatives : elles dépendent de
+        l'ampleur des travaux et du rythme de vos décisions.
+      </p>
+      <a class="lien-fleche" href="/honoraires/">Voir les honoraires</a>
+    </div>
+  </section>
+
+  <AppelContact />
+</Base>
+
+<style>
+  .section {
+    padding-top: 0;
+  }
+  .etapes {
+    list-style: none;
+    padding: 0;
+    margin-block: 0;
+  }
+  .etapes li {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-block: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--trait);
+  }
+  .repere {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .numero {
+    font-family: var(--titres);
+    font-weight: 300;
+    font-size: 2.6rem;
+    line-height: 1;
+    color: var(--sarcelle-fonce);
+  }
+  .duree {
+    font-family: var(--titres);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .corps {
+    max-width: 62ch;
+  }
+  .corps h2 {
+    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  }
+  .recu {
+    background: var(--pierre);
+    padding: 1.1rem 1.3rem;
+    margin: 0;
+  }
+  .recu strong {
+    display: block;
+    font-family: var(--titres);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.3rem;
+  }
+  .note {
+    border-top: 1px solid var(--trait);
+    padding-top: 2.5rem;
+  }
+  .note p {
+    max-width: 62ch;
+    color: var(--gris);
+  }
+  @media (max-width: 760px) {
+    .etapes li {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    .repere {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 1rem;
+    }
+  }
+</style>

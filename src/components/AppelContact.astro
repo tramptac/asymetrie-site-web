@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import bois from '../assets/bois-brule.jpg';
+import { studio } from '../data/studio';
+
+interface Props {
+  titre?: string;
+  texte?: string;
+}
+const {
+  titre = 'Parlons de votre projet',
+  texte = 'Le premier rendez-vous est gratuit et sans engagement. Décrivez votre projet en quelques lignes, ou appelez-moi directement.',
+} = Astro.props;
+---
+
+<section class="appel sombre" aria-labelledby="appel-titre">
+  <Image src={bois} alt="" class="fond" widths={[960, 1600, 2400]} sizes="100vw" loading="lazy" />
+  <div class="large contenu">
+    <p class="surtitre">Contact</p>
+    <h2 id="appel-titre">{titre}</h2>
+    <p class="texte">{texte}</p>
+    <div class="boutons">
+      <a class="bouton plein" href="/contact/">Écrire au studio</a>
+      <a class="bouton" href={`tel:${studio.telephoneIntl}`}>{studio.telephone}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .appel {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--rythme);
+    background: var(--noir);
+  }
+  .fond {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+  }
+  .appel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.6) 60%, rgba(10, 10, 10, 0.35));
+  }
+  .contenu {
+    position: relative;
+    z-index: 2;
+  }
+  .texte {
+    max-width: 46ch;
+    color: #d7d1c7;
+  }
+</style>

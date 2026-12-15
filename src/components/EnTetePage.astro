@@ -1,0 +1,29 @@
+---
+interface Props {
+  surtitre: string;
+  titre: string;
+  chapeau?: string;
+}
+const { surtitre, titre, chapeau } = Astro.props;
+---
+
+<section class="en-tete">
+  <div class="large">
+    <p class="surtitre">{surtitre}</p>
+    <h1>{titre}</h1>
+    {chapeau && <p class="chapeau">{chapeau}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .en-tete {
+    padding-block: clamp(3.5rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem);
+  }
+  h1 {
+    max-width: 18ch;
+  }
+  .chapeau {
+    max-width: 52ch;
+  }
+</style>

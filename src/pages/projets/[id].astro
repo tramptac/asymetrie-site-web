@@ -1,0 +1,248 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AppelContact from '../../components/AppelContact.astro';
+import { filAriane, ids } from '../../lib/schema';
+import { studio } from '../../data/studio';
+
+export async function getStaticPaths() {
+  const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+  return projets.map((projet, i) => ({
+    params: { id: projet.id },
+    props: { projet, suivant: projets[(i + 1) % projets.length] },
+  }));
+}
+
+interface Props {
+  projet: CollectionEntry<'projets'>;
+  suivant: CollectionEntry<'projets'>;
+}
+const { projet, suivant } = Astro.props;
+const d = projet.data;
+const { Content } = await render(projet);
+const aDuTexte = (projet.body ?? '').trim().length > 0;
+
+const fiche = [
+  { label: 'Lieu', valeur: d.lieu },
+  { label: 'Type de bien', valeur: d.typeBien },
+  { label: 'Surface', valeur: d.surface },
+  { label: 'Mission', valeur: d.mission },
+  { label: 'Durée', valeur: d.duree },
+  { label: 'Budget travaux', valeur: d.budget },
+  { label: 'Année', valeur: d.annee?.toString() },
+].filter((f) => f.valeur);
+
+const groupes = [
+  { cle: 'avant', titre: "L'existant" },
+  { cle: 'croquis', titre: 'Croquis' },
+  { cle: 'plan', titre: 'Plans' },
+  { cle: '3d', titre: 'Vues 3D' },
+  { cle: 'chantier', titre: 'Le chantier' },
+  { cle: 'apres', titre: 'Le résultat' },
+  { cle: 'detail', titre: 'Détails' },
+]
+  .map((g) => ({ ...g, photos: d.photos.filter((p) => p.categorie === g.cle) }))
+  .filter((g) => g.photos.length > 0);
+
+const titrePage = d.lieu ? `${d.titre}, ${d.lieu} · Asymétrie` : `${d.titre} · Asymétrie, architecte d'intérieur à Grenoble`;
+const creation = {
+  '@type': 'CreativeWork',
+  name: d.titre,
+  description: d.resume,
+  creator: { '@id': ids.robin },
+  publisher: { '@id': ids.studio },
+  url: `${studio.url}/projets/${projet.id}/`,
+  ...(d.lieu ? { locationCreated: { '@type': 'Place', name: d.lieu } } : {}),
+  ...(d.annee ? { dateCreated: String(d.annee) } : {}),
+};
+---
+
+<Base
+  titre={titrePage}
+  description={d.resume}
+  indexer={!d.brouillon}
+  image={d.couverture?.src}
+  schema={[
+    creation,
+    filAriane([
+      { nom: 'Accueil', url: '/' },
+      { nom: 'Projets', url: '/projets/' },
+      { nom: d.titre, url: `/projets/${projet.id}/` },
+    ]),
+  ]}
+>
+  {d.brouillon && <p class="bandeau">Page en cours de rédaction : textes et photos à venir.</p>}
+
+  <article>
+    <header class="large tete">
+      <p class="surtitre"><a href="/projets/">Projets</a></p>
+      <h1>{d.titre}</h1>
+      <p class="chapeau">{d.resume}</p>
+      {
+        fiche.length > 0 && (
+          <dl class="fiche">
+            {fiche.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.valeur}</dd>
+              </div>
+            ))}
+          </dl>
+        )
+      }
+    </header>
+
+    <div class="large couverture">
+      {
+        d.couverture ? (
+          <Image src={d.couverture} alt={d.couvertureAlt ?? d.titre} widths={[800, 1400, 2000]} sizes="(max-width: 1280px) 100vw, 1240px" loading="eager" />
+        ) : (
+          <div class="a-venir" aria-hidden="true">
+            <span>Photo à venir</span>
+          </div>
+        )
+      }
+    </div>
+
+    {
+      aDuTexte && (
+        <div class="etroit texte-courant recit">
+          <Content />
+        </div>
+      )
+    }
+
+    {
+      groupes.map((g) => (
+        <section class="large galerie" aria-label={g.titre}>
+          <h2>{g.titre}</h2>
+          <ul>
+            {g.photos.map((p) => (
+              <li>
+                <figure>
+                  <Image src={p.image} alt={p.alt} widths={[600, 1000, 1600]} sizes="(max-width: 800px) 100vw, 50vw" loading="lazy" />
+                  {p.legende && <figcaption>{p.legende}</figcaption>}
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </article>
+
+  <nav class="large suite" aria-label="Projet suivant">
+    <a href="/projets/" class="lien-fleche retour">Tous les projets</a>
+    <a href={`/projets/${suivant.id}/`} class="lien-fleche">Projet suivant : {suivant.data.titre}</a>
+  </nav>
+
+  <AppelContact titre="Un projet similaire ?" />
+</Base>
+
+<style>
+  .bandeau {
+    margin: 0;
+    padding: 0.8rem 1.25rem;
+    text-align: center;
+    font-family: var(--titres);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--sarcelle-fonce);
+    color: #fff;
+  }
+  .tete {
+    padding-block: clamp(3rem, 7vw, 6rem) 2.5rem;
+  }
+  .surtitre a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .fiche {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 1.5rem 2rem;
+    margin: 2.5rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--trait);
+  }
+  dt {
+    font-family: var(--titres);
+    font-size: 0.74rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gris);
+    margin-bottom: 0.3rem;
+  }
+  dd {
+    margin: 0;
+  }
+  .couverture :global(img),
+  .a-venir {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .a-venir {
+    display: grid;
+    place-items: center;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 22px, rgba(0, 0, 0, 0.035) 22px 23px),
+      var(--pierre);
+  }
+  .a-venir span {
+    font-family: var(--titres);
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .recit {
+    padding-block: clamp(3rem, 6vw, 5rem) 0;
+  }
+  .galerie {
+    padding-top: clamp(3rem, 6vw, 5rem);
+  }
+  .galerie h2 {
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .galerie ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  figure {
+    margin: 0;
+  }
+  figcaption {
+    font-size: 0.92rem;
+    color: var(--gris);
+    margin-top: 0.6rem;
+  }
+  .suite {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-block: clamp(3rem, 6vw, 5rem);
+  }
+  .retour::after {
+    content: '';
+  }
+  .retour::before {
+    content: '← ';
+  }
+  @media (max-width: 700px) {
+    .galerie ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

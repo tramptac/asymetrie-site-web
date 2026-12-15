@@ -1,0 +1,95 @@
+---
+import Logo from './Logo.astro';
+import { studio } from '../data/studio';
+const annee = new Date().getFullYear();
+---
+
+<footer class="pied sombre">
+  <div class="large grille">
+    <div>
+      <Logo sombre />
+      <p class="titre">Robin Morard-Lacroix<br />{studio.titre}</p>
+    </div>
+    <address>
+      <p>
+        {studio.adresse.rue}<br />
+        {studio.adresse.codePostal} {studio.adresse.ville}
+      </p>
+      <p>
+        <a href={`tel:${studio.telephoneIntl}`}>{studio.telephone}</a><br />
+        <a href={`mailto:${studio.email}`}>{studio.email}</a>
+      </p>
+    </address>
+    <nav aria-label="Pied de page">
+      <ul>
+        <li><a href="/projets/">Projets</a></li>
+        <li><a href="/le-studio/">Le studio</a></li>
+        <li><a href="/methode/">Méthode</a></li>
+        <li><a href="/honoraires/">Honoraires</a></li>
+        <li><a href="/questions-frequentes/">Questions fréquentes</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="large bas">
+    <p>Architecture d'intérieur à {studio.zone}.</p>
+    <p>© {annee} {studio.nom} · <a href="/mentions-legales/">Mentions légales</a></p>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    padding-block: 4.5rem 2rem;
+    font-size: 0.98rem;
+  }
+  .grille {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .titre {
+    margin-top: 1.6rem;
+    color: #b9b2a6;
+  }
+  address {
+    font-style: normal;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: 2rem;
+  }
+  li {
+    margin-bottom: 0.5rem;
+  }
+  .pied a {
+    color: #e9e5de;
+    text-decoration: none;
+  }
+  .pied a:hover {
+    color: #9fd6d0;
+    text-decoration: underline;
+  }
+  .bas {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: #9d968a;
+  }
+  .bas p {
+    margin: 0;
+  }
+  @media (max-width: 800px) {
+    .grille {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

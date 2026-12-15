@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import AppelContact from '../components/AppelContact.astro';
+import { tarifs } from '../data/studio';
+import { filAriane } from '../lib/schema';
+---
+
+<Base
+  titre="Honoraires d'un architecte d'intérieur à Grenoble · Tarifs Asymétrie"
+  description="Tarifs d'Asymétrie, architecte d'intérieur à Grenoble : premier rendez-vous gratuit, visite-conseil 250 à 450 € HT, esquisse 800 à 2 500 € HT, mission complète 10 à 15 % des travaux."
+  schema={[filAriane([{ nom: 'Accueil', url: '/' }, { nom: 'Honoraires', url: '/honoraires/' }])]}
+>
+  <EnTetePage
+    surtitre="Honoraires"
+    titre="Combien coûte un architecte d'intérieur ?"
+    chapeau="Mes honoraires se font en deux temps : une esquisse au forfait, puis, si vous me confiez la suite, un pourcentage du montant des travaux. Les montants ci-dessous sont indicatifs et hors taxes."
+  />
+
+  <section class="section">
+    <div class="large">
+      <ul class="tarifs">
+        {
+          tarifs.map((t) => (
+            <li>
+              <h2>{t.nom}</h2>
+              <p class="prix">{t.prix}</p>
+              <div class="detail">
+                <p>{t.detail}</p>
+                {t.plus && <p class="plus">{t.plus}</p>}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section pierre">
+    <div class="large deux">
+      <div>
+        <p class="surtitre">Engagement</p>
+        <h2>Pas de surprise</h2>
+      </div>
+      <div class="texte-courant">
+        <p>
+          Chaque mission fait l'objet d'une proposition d'honoraires détaillée. Aucun plan ni document n'est produit
+          avant sa signature : vous savez toujours ce que vous payez.
+        </p>
+        <p>
+          À la fin de l'esquisse, vous avez une première estimation du coût des travaux. Elle permet de fixer le montant
+          de la mission complète avant d'aller plus loin.
+        </p>
+        <p>
+          Un architecte d'intérieur a un coût, mais il fait aussi faire des économies : un projet préparé en amont, des
+          devis vérifiés et comparés, un chantier suivi chaque semaine limitent les suppléments et les mauvaises
+          surprises.
+        </p>
+        <a class="lien-fleche" href="/methode/">Le déroulé d'un projet</a>
+      </div>
+    </div>
+  </section>
+
+  <AppelContact titre="Obtenir une proposition" texte="Décrivez votre projet en quelques lignes : je vous propose un premier rendez-vous, gratuit et sans engagement, puis une proposition d'honoraires adaptée." />
+</Base>
+
+<style>
+  .tarifs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .tarifs li {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr;
+    gap: clamp(1rem, 3vw, 3rem);
+    padding-block: 2rem;
+    border-top: 1px solid var(--trait);
+    align-items: baseline;
+  }
+  .tarifs li:last-child {
+    border-bottom: 1px solid var(--trait);
+  }
+  .tarifs h2 {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.6rem);
+    font-weight: 400;
+    margin: 0;
+  }
+  .prix {
+    font-family: var(--titres);
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.35rem);
+    color: var(--sarcelle-fonce);
+    margin: 0;
+  }
+  .detail p {
+    margin: 0 0 0.6em;
+  }
+  .plus {
+    font-size: 0.95rem;
+    color: var(--gris);
+  }
+  .deux {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: clamp(2rem, 6vw, 6rem);
+  }
+  @media (max-width: 900px) {
+    .tarifs li {
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+    .deux {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

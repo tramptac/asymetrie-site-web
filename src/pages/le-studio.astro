@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import EnTetePage from '../components/EnTetePage.astro';
+import AppelContact from '../components/AppelContact.astro';
+import { studio, formation } from '../data/studio';
+import { filAriane } from '../lib/schema';
+---
+
+<Base
+  titre="Robin Morard-Lacroix, architecte d'intérieur à Grenoble · Le studio Asymétrie"
+  description="Robin Morard-Lacroix, diplômé architecte HMONP (ENSAG), a fondé Asymétrie à Grenoble en 2021 : architecture d'intérieur, rénovation et mobilier sur mesure, avec des artisans locaux."
+  schema={[filAriane([{ nom: 'Accueil', url: '/' }, { nom: 'Le studio', url: '/le-studio/' }])]}
+>
+  <EnTetePage
+    surtitre="Le studio"
+    titre="Robin Morard-Lacroix, architecte d'intérieur à Grenoble"
+    chapeau="Asymétrie est un studio d'architecture d'intérieur fondé à Grenoble en 2021. J'y conçois et je suis des rénovations d'appartements et de maisons, du premier croquis à la réception du chantier."
+  />
+
+  <section class="section">
+    <div class="large colonnes">
+      <div class="portrait" aria-hidden="true"><span>Portrait à venir</span></div>
+      <div class="texte-courant">
+        <h2>Une approche</h2>
+        <p>
+          L'aspiration du studio est de tendre vers une architecture résolument contemporaine, marquée par l'utilisation
+          de matériaux bruts et par le respect de l'existant. Une rénovation, même globale, ne peut faire fi de ce qui est
+          déjà là : il faut d'abord comprendre l'espace de manière sensible, ses volumes, sa lumière, ses ambiances et
+          ses matériaux, pour pouvoir le sublimer.
+        </p>
+        <p>
+          J'aime les lieux anciens à révéler, avec une structure saine et du caractère à remettre en valeur. J'aime aussi
+          les contraintes : quand on me dit « nous avons ce problème et nous ne savons pas comment le résoudre », c'est là
+          que le projet devient intéressant.
+        </p>
+        <p>
+          Et j'aime le détail : un assemblage juste, une finition soignée, un meuble pensé au millimètre. Un projet bien
+          pensé, c'est mon travail ; un projet bien réalisé, c'est celui des artisans que je choisis et que je suis sur
+          le chantier.
+        </p>
+
+        <h2>Un parcours d'architecte</h2>
+        <ul class="formation">
+          {
+            formation.map((f) => (
+              <li>
+                <span class="annee">{f.annee}</span>
+                <span>
+                  {f.intitule}, {f.ecole}
+                </span>
+              </li>
+            ))
+          }
+          <li>
+            <span class="annee">Avant 2021</span>
+            <span>Plus de trois ans chez Aktis Architecture, à Grenoble</span>
+          </li>
+          <li>
+            <span class="annee">2021</span>
+            <span>Création d'Asymétrie, architecture d'intérieur</span>
+          </li>
+        </ul>
+        <p>
+          En agence, j'ai surtout travaillé sur la réhabilitation de bâtiments collectifs, mais aussi sur des
+          constructions neuves. Cette expérience me donne une vision globale du bâtiment, de la structure aux finitions,
+          que je mets aujourd'hui au service de l'intérieur. Diplômé architecte et titulaire de la HMONP, je ne suis pas
+          inscrit à l'Ordre des architectes : j'exerce en tant qu'architecte d'intérieur.
+        </p>
+
+        <h2>Un seul interlocuteur</h2>
+        <p>
+          Je travaille seul : vous avez le même interlocuteur de la première visite à la réception des travaux. Mes
+          clients parlent souvent de sérieux et de rigueur dans le suivi. J'y ajoute le plaisir de faire de
+          l'architecture ensemble, dans une vraie relation de confiance.
+        </p>
+        <p>
+          Je m'entoure d'artisans locaux dont les préoccupations premières sont la qualité de réalisation et le souci du
+          détail. Je n'ai aucun lien commercial avec eux : je les choisis librement, pour chaque projet.
+        </p>
+
+        <h2>Le mobilier sur mesure</h2>
+        <p>
+          Je dessine aussi du mobilier sur mesure : des pièces uniques, pensées pour votre espace, réalisées par des
+          artisans et suivies jusqu'à la pose. Rangements, bureaux, tables, agencements : le mobilier prolonge
+          l'architecture.
+        </p>
+
+        <h2>En pratique</h2>
+        <ul>
+          <li>Studio d'architecture d'intérieur en entreprise individuelle, fondé en juillet 2021.</li>
+          <li>Bureaux au {studio.adresse.rue}, à Grenoble, où je vous reçois sur rendez-vous.</li>
+          <li>Intervention à {studio.zone}.</li>
+          <li>Assurance de responsabilité civile professionnelle, et assurance décennale souscrite pour chaque projet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <AppelContact />
+</Base>
+
+<style>
+  .section {
+    padding-top: 0;
+  }
+  .colonnes {
+    display: grid;
+    grid-template-columns: 0.75fr 1.25fr;
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .texte-courant h2:first-child {
+    margin-top: 0;
+  }
+  .portrait {
+    position: sticky;
+    top: 2rem;
+    aspect-ratio: 4 / 5;
+    background:
+      repeating-linear-gradient(135deg, transparent 0 22px, rgba(0, 0, 0, 0.035) 22px 23px),
+      var(--pierre);
+    display: grid;
+    place-items: center;
+  }
+  .portrait span {
+    font-family: var(--titres);
+    font-size: 0.72rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .formation {
+    list-style: none;
+    padding: 0 !important;
+    border-top: 1px solid var(--trait);
+  }
+  .formation li {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 1rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--trait);
+    margin: 0;
+  }
+  .annee {
+    font-family: var(--titres);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--sarcelle-fonce);
+    padding-top: 0.15rem;
+  }
+  @media (max-width: 900px) {
+    .colonnes {
+      grid-template-columns: 1fr;
+    }
+    .portrait {
+      position: static;
+      max-width: 22rem;
+    }
+    .formation li {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+  }
+</style>
