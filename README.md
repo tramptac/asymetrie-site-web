@@ -43,6 +43,10 @@ npm run build    # vérifie que tout se construit (à faire avant chaque envoi)
 
 Les anciennes adresses du site Wix (`/projet-1`, `/projets-mobilier`…) sont redirigées vers les nouvelles pages par `public/_redirects`, pour ne pas perdre le référencement existant.
 
+## Aperçu sur GitHub Pages
+
+En attendant Cloudflare, chaque envoi sur `main` publie automatiquement un aperçu sur <https://tramptac.github.io/asymetrie-site-web/> (branche `gh-pages`, construite par `.github/workflows/apercu-github-pages.yml` et `scripts/apercu-github-pages.mjs`). Cet aperçu n'est pas indexé par Google. Une fois le site en ligne sur Cloudflare, on peut supprimer ce workflow et la branche `gh-pages`.
+
 ## Formulaire de contact
 
 Le formulaire passe par [Web3Forms](https://web3forms.com) (gratuit jusqu'à 250 messages par mois) :
