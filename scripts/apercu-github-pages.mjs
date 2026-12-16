@@ -4,11 +4,14 @@
 // - interdit l'indexation de l'aperçu par Google (le vrai site reste asymetrie-architecture.com)
 // - ajoute .nojekyll pour que GitHub serve le dossier _astro
 // Usage : node scripts/apercu-github-pages.mjs dist /asymetrie-site-web
-import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, statSync, cpSync, existsSync } from 'node:fs';
 import { join, extname } from 'node:path';
 
 const [dossier = 'dist', prefixeBrut = '/asymetrie-site-web'] = process.argv.slice(2);
 const prefixe = '/' + prefixeBrut.replace(/^\/|\/$/g, '');
+
+// Pages réservées à l'aperçu (blagues, essais) : jamais publiées sur le vrai site.
+if (existsSync('apercu-seulement')) cpSync('apercu-seulement', dossier, { recursive: true });
 
 function fichiers(d) {
   return readdirSync(d).flatMap((nom) => {

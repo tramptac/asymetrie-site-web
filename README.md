@@ -45,7 +45,7 @@ Les anciennes adresses du site Wix (`/projet-1`, `/projets-mobilier`…) sont re
 
 ## Aperçu sur GitHub Pages
 
-En attendant Cloudflare, chaque envoi sur `main` publie automatiquement un aperçu sur <https://tramptac.github.io/asymetrie-site-web/> (branche `gh-pages`, construite par `.github/workflows/apercu-github-pages.yml` et `scripts/apercu-github-pages.mjs`). Cet aperçu n'est pas indexé par Google. Une fois le site en ligne sur Cloudflare, on peut supprimer ce workflow et la branche `gh-pages`.
+En attendant Cloudflare, chaque envoi sur `main` publie automatiquement un aperçu sur <https://tramptac.github.io/asymetrie-site-web/> (branche `gh-pages`, construite par `.github/workflows/apercu-github-pages.yml` et `scripts/apercu-github-pages.mjs`). Cet aperçu n'est pas indexé par Google. Le dossier `apercu-seulement/` contient des pages ajoutées uniquement à l'aperçu (jamais au vrai site). Une fois le site en ligne sur Cloudflare, on peut supprimer ce workflow et la branche `gh-pages`.
 
 ## Formulaire de contact
 
