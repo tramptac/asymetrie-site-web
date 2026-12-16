@@ -13,7 +13,7 @@ Site statique construit avec [Astro](https://astro.build), hébergé sur Cloudfl
 | Le texte de l'accueil | `src/pages/index.astro` |
 | La page « Le studio » | `src/pages/le-studio.astro` |
 | Les couleurs, les polices | `src/styles/global.css` |
-| L'image de bois brûlé | `src/assets/bois-brule.jpg` (à remplacer par une vraie photo, même nom) |
+| L'image de bois brûlé (accueil, bandeaux de contact) | `src/assets/bois-brule.jpg` (remplacer le fichier en gardant le même nom) |
 
 Les données de `src/data/studio.ts` alimentent tout le site, ainsi que les informations lues par Google et par les IA (`/llms.txt`). On ne les modifie qu'à un seul endroit.
 
