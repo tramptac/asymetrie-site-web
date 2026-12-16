@@ -15,7 +15,7 @@ photos:
   - image: ./chantier-volume-bleu-niche.jpg
     alt: Volume bleu aux angles arrondis percé d'une niche, en cours de chantier
     categorie: chantier
-# Vérifier avec Robin que les plans peuvent être publiés (ils ne portent pas d'adresse).
+# Plans : publication validée par Robin (16 décembre 2026).
 brouillon: true
 ordre: 4
 ---
