@@ -30,9 +30,13 @@ En cas de doute sur une information, demander à Robin avant de la publier.
 - Renommer les photos de façon lisible (`apres-cuisine.jpg`, `avant-sejour.jpg`).
 - Passer `brouillon: false` seulement quand le texte et au moins une photo « après » sont en place.
 
-## Modifier les tarifs, la méthode ou la FAQ
+## Modifier les tarifs, la méthode, la FAQ ou les services
 
-Tout est dans `src/data/studio.ts`. Ne pas recopier ces informations ailleurs dans les pages : elles sont lues depuis ce fichier.
+Tarifs, méthode et FAQ : `src/data/studio.ts`. Pages de services : `src/data/services.ts`. Ne pas recopier ces informations ailleurs dans les pages : elles sont lues depuis ce fichier.
+
+## Design
+
+Design épuré, dans l'esprit du premier site : fond blanc, police Raleway, intitulés en capitales espacées, sections centrées séparées par un trait vertical (`.trait`), photos carrées. Garder cette sobriété : pas de couleurs nouvelles, pas d'effets.
 
 ## Avant chaque envoi
 

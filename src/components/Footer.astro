@@ -4,10 +4,10 @@ import { studio } from '../data/studio';
 const annee = new Date().getFullYear();
 ---
 
-<footer class="pied sombre">
+<footer class="pied">
   <div class="large grille">
     <div>
-      <Logo sombre />
+      <Logo />
       <p class="titre">Robin Morard-Lacroix<br />{studio.titre}</p>
     </div>
     <address>
@@ -20,12 +20,21 @@ const annee = new Date().getFullYear();
         <a href={`mailto:${studio.email}`}>{studio.email}</a>
       </p>
     </address>
-    <nav aria-label="Pied de page">
+    <nav aria-label="Services">
+      <p class="intitule">Services</p>
+      <ul>
+        <li><a href="/services/renovation-appartement/">Rénovation d'appartement</a></li>
+        <li><a href="/services/renovation-maison/">Rénovation de maison</a></li>
+        <li><a href="/services/mobilier-sur-mesure/">Mobilier sur mesure</a></li>
+        <li><a href="/honoraires/">Honoraires</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Le studio">
+      <p class="intitule">Le studio</p>
       <ul>
         <li><a href="/projets/">Projets</a></li>
-        <li><a href="/le-studio/">Le studio</a></li>
+        <li><a href="/le-studio/">Robin Morard-Lacroix</a></li>
         <li><a href="/methode/">Méthode</a></li>
-        <li><a href="/honoraires/">Honoraires</a></li>
         <li><a href="/questions-frequentes/">Questions fréquentes</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
@@ -39,57 +48,69 @@ const annee = new Date().getFullYear();
 
 <style>
   .pied {
-    padding-block: 4.5rem 2rem;
-    font-size: 0.98rem;
+    border-top: 1px solid var(--trait);
+    padding-block: 4rem 2rem;
+    font-size: 0.92rem;
+    color: var(--gris);
   }
   .grille {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 3rem;
+    grid-template-columns: 1.3fr 1fr 1fr 1fr;
+    gap: 2.5rem;
   }
   .titre {
-    margin-top: 1.6rem;
-    color: #b9b2a6;
+    margin-top: 1.4rem;
   }
   address {
     font-style: normal;
+  }
+  .intitule {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--encre);
+    margin-bottom: 0.8rem;
   }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    columns: 2;
-    column-gap: 2rem;
   }
   li {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
   }
   .pied a {
-    color: #e9e5de;
-    text-decoration: none;
+    color: var(--gris);
+    text-decoration: underline;
+    text-decoration-color: var(--trait);
   }
   .pied a:hover {
-    color: #9fd6d0;
-    text-decoration: underline;
+    color: var(--sarcelle-fonce);
+    text-decoration-color: currentColor;
   }
   .bas {
-    margin-top: 3.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 3rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--trait);
     display: flex;
     justify-content: space-between;
     gap: 1rem;
     flex-wrap: wrap;
-    font-size: 0.85rem;
-    color: #9d968a;
+    font-size: 0.82rem;
   }
   .bas p {
     margin: 0;
   }
-  @media (max-width: 800px) {
+  @media (max-width: 900px) {
+    .grille {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
     .grille {
       grid-template-columns: 1fr;
-      gap: 2rem;
+      gap: 1.8rem;
     }
   }
 </style>

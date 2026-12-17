@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { studio, tarifs, etapes, faq, formation } from '../data/studio';
+import { services } from '../data/services';
 
 export const GET: APIRoute = async () => {
   const projets = (await getCollection('projets', (p) => !p.data.brouillon)).sort((a, b) => a.data.ordre - b.data.ordre);
@@ -35,6 +36,8 @@ export const GET: APIRoute = async () => {
     '',
     `- [Projets](${u}/projets/)`,
     ...projets.map((p) => `  - [${p.data.titre}](${u}/projets/${p.id}/) : ${p.data.resume}`),
+    `- [Services](${u}/services/)`,
+    ...services.map((s) => `  - [${s.h1}](${u}/services/${s.slug}/) : ${s.chapeau}`),
     `- [Le studio](${u}/le-studio/)`,
     `- [Méthode](${u}/methode/)`,
     `- [Honoraires](${u}/honoraires/)`,

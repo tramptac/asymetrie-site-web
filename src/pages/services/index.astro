@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+import AppelContact from '../../components/AppelContact.astro';
+import { services } from '../../data/services';
+import { filAriane } from '../../lib/schema';
+
+const cartes = await Promise.all(
+  services.map(async (s) => {
+    const projet = await getEntry('projets', s.projets[0]);
+    return { ...s, image: projet?.data.couverture, alt: projet?.data.couvertureAlt ?? s.nom };
+  }),
+);
+
+const missions = [
+  { nom: 'Visite-conseil', texte: "Une visite d'une heure à une heure et demie, avec un rapport synthétique, pour un avis sur un bien ou un projet." },
+  { nom: 'Esquisse seule', texte: "Relevé, plans de l'existant et deux à trois propositions d'aménagement, pour savoir où l'on va avant de se lancer." },
+  { nom: 'Mission complète', texte: "De l'esquisse à la réception des travaux : plans, choix des artisans, devis comparés et suivi de chantier chaque semaine." },
+];
+---
+
+<Base
+  titre="Services d'architecture d'intérieur à Grenoble · Asymétrie"
+  description="Rénovation d'appartement, rénovation de maison et mobilier sur mesure à Grenoble : visite-conseil, esquisse ou mission complète jusqu'à la réception."
+  schema={[filAriane([{ nom: 'Accueil', url: '/' }, { nom: 'Services', url: '/services/' }])]}
+>
+  <EnTetePage
+    surtitre="Services"
+    titre="Ce que je fais pour vous"
+    chapeau="Je vous accompagne dès les premiers coups de crayon jusqu'à la livraison de votre chantier, avec des artisans locaux choisis pour la qualité de leur travail."
+  />
+
+  <section class="section">
+    <ul class="large grille">
+      {
+        cartes.map((c) => (
+          <li>
+            <a href={`/services/${c.slug}/`} class="carte">
+              <div class="image">{c.image && <Image src={c.image} alt={c.alt} widths={[480, 800]} sizes="(max-width: 800px) 100vw, 33vw" loading="lazy" />}</div>
+              <h2>{c.nom}</h2>
+              <p>{c.chapeau}</p>
+              <span class="lien-fleche">En savoir plus</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="section pierre centre">
+    <div class="large">
+      <span class="trait" aria-hidden="true" />
+      <p class="surtitre">Missions</p>
+      <h2>Selon votre besoin</h2>
+      <ul class="missions">
+        {
+          missions.map((m) => (
+            <li>
+              <h3>{m.nom}</h3>
+              <p>{m.texte}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="lien-fleche" href="/honoraires/">Voir les honoraires</a>
+    </div>
+  </section>
+
+  <AppelContact />
+</Base>
+
+<style>
+  .grille,
+  .missions {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+  }
+  .carte {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    text-align: center;
+  }
+  .image {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: var(--pierre);
+    margin-bottom: 1.4rem;
+  }
+  .image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: filter 0.4s;
+  }
+  .carte:hover .image :global(img) {
+    filter: brightness(0.85);
+  }
+  .carte h2 {
+    font-size: 1.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .carte p {
+    color: var(--gris);
+  }
+  .missions {
+    margin: 2.5rem 0 2.5rem;
+    text-align: center;
+  }
+  .missions p {
+    color: var(--gris);
+    margin: 0;
+  }
+  @media (max-width: 860px) {
+    .grille,
+    .missions {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

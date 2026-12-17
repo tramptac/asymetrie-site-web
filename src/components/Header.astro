@@ -8,21 +8,21 @@ const { surFond = false } = Astro.props;
 const chemin = Astro.url.pathname;
 const liens = [
   { href: '/projets/', texte: 'Projets' },
+  { href: '/services/', texte: 'Services' },
   { href: '/le-studio/', texte: 'Le studio' },
   { href: '/methode/', texte: 'Méthode' },
   { href: '/honoraires/', texte: 'Honoraires' },
-  { href: '/questions-frequentes/', texte: 'Questions' },
 ];
 ---
 
 <header class:list={['entete', { surFond }]}>
   <div class="large barre">
-    <a href="/" class="accueil" aria-label="Asymétrie, retour à l'accueil">
+    <a href="/" class="accueil">
       <Logo sombre={surFond} />
     </a>
     <button class="menu-bouton" aria-expanded="false" aria-controls="menu-principal">
       <span class="visually-hidden">Menu</span>
-      <span class="trait"></span><span class="trait"></span>
+      <span class="ligne"></span><span class="ligne"></span>
     </button>
     <nav id="menu-principal" aria-label="Navigation principale">
       <ul>
@@ -35,7 +35,7 @@ const liens = [
             </li>
           ))
         }
-        <li><a href="/contact/" class="contact" aria-current={chemin.startsWith('/contact/') ? 'page' : undefined}>Contact</a></li>
+        <li><a href="/contact/" aria-current={chemin.startsWith('/contact/') ? 'page' : undefined}>Contact</a></li>
       </ul>
     </nav>
   </div>
@@ -55,7 +55,6 @@ const liens = [
   .entete {
     position: relative;
     z-index: 20;
-    border-bottom: 1px solid var(--trait);
     background: var(--papier);
   }
   .entete.surFond {
@@ -85,9 +84,9 @@ const liens = [
   }
   nav a {
     font-family: var(--titres);
-    font-size: 0.8rem;
-    font-weight: 450;
-    letter-spacing: 0.2em;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     text-decoration: none;
     color: var(--encre);
@@ -97,10 +96,6 @@ const liens = [
   nav a:hover,
   nav a[aria-current='page'] {
     border-bottom-color: currentColor;
-  }
-  nav a.contact {
-    border: 1px solid currentColor;
-    padding: 0.65rem 1.1rem;
   }
   .surFond nav a {
     color: #f2eee7;
@@ -117,13 +112,13 @@ const liens = [
     justify-content: center;
     gap: 7px;
   }
-  .trait {
+  .ligne {
     display: block;
     height: 1px;
     background: var(--encre);
     transition: transform 0.2s;
   }
-  .surFond .trait {
+  .surFond .ligne {
     background: #f2eee7;
   }
 
@@ -135,8 +130,9 @@ const liens = [
       display: none;
       position: absolute;
       inset: 100% 0 auto 0;
-      background: var(--charbon);
-      padding: 1.5rem 1.25rem 2rem;
+      background: var(--papier);
+      border-bottom: 1px solid var(--trait);
+      padding: 1rem 1.25rem 1.6rem;
     }
     .ouvert nav {
       display: block;
@@ -146,20 +142,15 @@ const liens = [
       align-items: flex-start;
       gap: 0.4rem;
     }
-    nav a,
-    .surFond nav a {
-      color: #f2eee7;
-      font-size: 0.95rem;
+    nav a {
+      font-size: 0.9rem;
       display: inline-block;
       padding-block: 0.6rem;
     }
-    nav a.contact {
-      margin-top: 0.8rem;
-    }
-    .ouvert .trait:first-child {
+    .ouvert .ligne:first-child {
       transform: translateY(4px) rotate(45deg);
     }
-    .ouvert .trait:last-child {
+    .ouvert .ligne:last-child {
       transform: translateY(-4px) rotate(-45deg);
     }
   }

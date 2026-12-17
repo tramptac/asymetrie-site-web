@@ -1,22 +1,23 @@
-@import '@fontsource-variable/jost';
-@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/raleway';
 
+/* Design « épuré », dans l'esprit du premier site d'Asymétrie :
+   fond blanc, typographie fine et espacée, sections centrées séparées par un trait vertical. */
 :root {
-  --noir: #0d0d0d;
-  --charbon: #171716;
-  --encre: #1d1c1a;
-  --papier: #f4f1eb;
-  --pierre: #e7e1d7;
-  --trait: #d6cfc2;
-  --gris: #625d55;
-  --gris-clair: #a9a297;
-  --sarcelle: #3e9d96; /* couleur de la majuscule du logo */
-  --sarcelle-fonce: #22706a;
-  --titres: 'Jost Variable', 'Jost', system-ui, sans-serif;
-  --texte: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
-  --large: min(1240px, 100% - 2.5rem);
-  --etroit: min(760px, 100% - 2.5rem);
-  --rythme: clamp(4rem, 9vw, 8rem);
+  --noir: #0f0f0f;
+  --charbon: #161616;
+  --encre: #2e2e2e;
+  --papier: #ffffff;
+  --pierre: #f4f4f2;
+  --trait: #dddddd;
+  --gris: #6e6e6e;
+  --gris-clair: #a9a9a9;
+  --sarcelle: #3e9d96; /* couleur du logo */
+  --sarcelle-fonce: #23716b;
+  --titres: 'Raleway Variable', 'Raleway', system-ui, sans-serif;
+  --texte: 'Raleway Variable', 'Raleway', system-ui, sans-serif;
+  --large: min(1180px, 100% - 2.5rem);
+  --etroit: min(720px, 100% - 2.5rem);
+  --rythme: clamp(4.5rem, 9vw, 7.5rem);
 }
 
 *,
@@ -35,10 +36,10 @@ body {
   background: var(--papier);
   color: var(--encre);
   font-family: var(--texte);
-  font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.18rem);
-  line-height: 1.65;
-  font-optical-sizing: auto;
-  text-rendering: optimizeLegibility;
+  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+  font-weight: 400;
+  line-height: 1.8;
+  font-variant-numeric: lining-nums;
 }
 
 img {
@@ -49,7 +50,7 @@ img {
 
 a {
   color: var(--sarcelle-fonce);
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
 
@@ -67,26 +68,26 @@ h2,
 h3,
 h4 {
   font-family: var(--titres);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
-  margin: 0 0 0.6em;
+  font-weight: 300;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  margin: 0 0 0.7em;
+  color: var(--noir);
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.8rem);
-  font-weight: 300;
+  font-size: clamp(1.9rem, 1.5rem + 1.8vw, 2.9rem);
 }
 
 h2 {
-  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
-  font-weight: 300;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
 }
 
 h3 {
-  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.45rem);
-  font-weight: 450;
+  font-size: clamp(1.1rem, 1.05rem + 0.3vw, 1.3rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 p {
@@ -94,36 +95,48 @@ p {
   text-wrap: pretty;
 }
 
+strong {
+  font-weight: 600;
+}
+
+/* Petit intitulé en capitales espacées, comme « LE STUDIO » sur l'ancien site */
 .surtitre {
   font-family: var(--titres);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gris);
   margin: 0 0 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.surtitre::before {
-  content: '';
-  width: 2.2rem;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.6;
 }
 
 .sombre .surtitre {
   color: var(--gris-clair);
 }
 
+/* Trait vertical qui sépare les sections */
+.trait {
+  display: block;
+  width: 1px;
+  height: clamp(3rem, 6vw, 5rem);
+  background: var(--gris-clair);
+  margin: 0 auto 1.6rem;
+}
+
+.centre {
+  text-align: center;
+}
+
+.centre .chapeau,
+.centre .texte-courant {
+  margin-inline: auto;
+}
+
 .chapeau {
-  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
-  line-height: 1.5;
+  font-size: clamp(1.08rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.75;
   color: var(--encre);
-  max-width: 40ch;
+  max-width: 46ch;
 }
 
 .large {
@@ -144,9 +157,19 @@ p {
   padding-top: 0;
 }
 
+.en-tete + .section {
+  padding-top: 0;
+}
+
 .sombre {
   background: var(--charbon);
-  color: #e9e5de;
+  color: #e8e8e6;
+}
+
+.sombre h1,
+.sombre h2,
+.sombre h3 {
+  color: #f5f5f3;
 }
 
 .sombre a {
@@ -160,14 +183,16 @@ p {
 .bouton {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.7rem;
   font-family: var(--titres);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   text-decoration: none;
-  padding: 1rem 1.6rem;
+  padding: 1rem 1.7rem;
+  min-height: 44px;
   border: 1px solid currentColor;
   color: var(--encre);
   background: transparent;
@@ -177,12 +202,12 @@ p {
 
 .bouton:hover {
   background: var(--encre);
-  color: var(--papier);
+  color: #fff;
 }
 
 .bouton.plein {
   background: var(--encre);
-  color: var(--papier);
+  color: #fff;
   border-color: var(--encre);
 }
 
@@ -192,18 +217,18 @@ p {
 }
 
 .sombre .bouton {
-  color: #f4f1eb;
+  color: #f5f5f3;
 }
 
 .sombre .bouton:hover {
-  background: #f4f1eb;
+  background: #f5f5f3;
   color: var(--charbon);
 }
 
 .sombre .bouton.plein {
-  background: #f4f1eb;
+  background: #f5f5f3;
   color: var(--charbon);
-  border-color: #f4f1eb;
+  border-color: #f5f5f3;
 }
 
 .sombre .bouton.plein:hover {
@@ -219,16 +244,20 @@ p {
   margin-top: 2rem;
 }
 
+.centre .boutons {
+  justify-content: center;
+}
+
 .lien-fleche {
   font-family: var(--titres);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   text-decoration: none;
   color: inherit;
   border-bottom: 1px solid currentColor;
-  padding-bottom: 0.2rem;
+  padding-bottom: 0.25rem;
 }
 
 .lien-fleche::after {
@@ -240,7 +269,7 @@ p {
 }
 
 .texte-courant h2 {
-  margin-top: 2.4em;
+  margin-top: 2.2em;
 }
 
 .texte-courant h3 {
@@ -270,7 +299,7 @@ p {
   top: -4rem;
   z-index: 100;
   background: var(--encre);
-  color: var(--papier);
+  color: #fff;
   padding: 0.7rem 1rem;
 }
 
@@ -286,8 +315,4 @@ p {
     transition: none !important;
     animation: none !important;
   }
-}
-
-.en-tete + .section {
-  padding-top: 0;
 }

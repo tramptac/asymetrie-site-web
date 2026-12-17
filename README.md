@@ -11,8 +11,9 @@ Site statique construit avec [Astro](https://astro.build), hébergé sur Cloudfl
 | Téléphone, email, adresse, tarifs, étapes de la méthode, questions fréquentes | `src/data/studio.ts` |
 | Un projet (texte, photos, infos) | `src/content/projets/<nom-du-projet>/index.md` |
 | Le texte de l'accueil | `src/pages/index.astro` |
+| Les pages de services (rénovation d'appartement, de maison, mobilier) | `src/data/services.ts` |
 | La page « Le studio » | `src/pages/le-studio.astro` |
-| Les couleurs, les polices | `src/styles/global.css` |
+| Les couleurs, les polices (design épuré, police Raleway) | `src/styles/global.css` |
 | L'image de bois brûlé (accueil, bandeaux de contact) | `src/assets/bois-brule.jpg` (remplacer le fichier en gardant le même nom) |
 
 Les données de `src/data/studio.ts` alimentent tout le site, ainsi que les informations lues par Google et par les IA (`/llms.txt`). On ne les modifie qu'à un seul endroit.

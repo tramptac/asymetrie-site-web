@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import bois from '../assets/bois-brule.jpg';
 import { studio } from '../data/studio';
 
 interface Props {
@@ -13,9 +11,9 @@ const {
 } = Astro.props;
 ---
 
-<section class="appel sombre" aria-labelledby="appel-titre">
-  <Image src={bois} alt="" class="fond" widths={[960, 1600, 2400]} sizes="100vw" loading="lazy" />
-  <div class="large contenu">
+<section class="appel section centre" aria-labelledby="appel-titre">
+  <div class="large">
+    <span class="trait" aria-hidden="true"></span>
     <p class="surtitre">Contact</p>
     <h2 id="appel-titre">{titre}</h2>
     <p class="texte">{texte}</p>
@@ -28,32 +26,11 @@ const {
 
 <style>
   .appel {
-    position: relative;
-    overflow: hidden;
-    padding-block: var(--rythme);
-    background: var(--noir);
-  }
-  .fond {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0.85;
-  }
-  .appel::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(90deg, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.6) 60%, rgba(10, 10, 10, 0.35));
-  }
-  .contenu {
-    position: relative;
-    z-index: 2;
+    border-top: 1px solid var(--trait);
   }
   .texte {
     max-width: 46ch;
-    color: #d7d1c7;
+    margin-inline: auto;
+    color: var(--gris);
   }
 </style>

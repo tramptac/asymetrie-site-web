@@ -1,0 +1,192 @@
+---
+import { Image } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import EnTetePage from '../../components/EnTetePage.astro';
+import ProjetCarte from '../../components/ProjetCarte.astro';
+import AppelContact from '../../components/AppelContact.astro';
+import { services, type Service } from '../../data/services';
+import { faq, studio } from '../../data/studio';
+import { filAriane, ids } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+interface Props {
+  service: Service;
+}
+const { service } = Astro.props;
+const projets = (await Promise.all(service.projets.map((id) => getEntry('projets', id)))).filter((p) => p !== undefined);
+const visuel = projets.find((p) => p.data.couverture);
+const questions = service.questions.map((i) => faq[i]).filter(Boolean);
+const autres = services.filter((s) => s.slug !== service.slug);
+
+const schemaService = {
+  '@type': 'Service',
+  name: service.h1,
+  description: service.description,
+  serviceType: service.nom,
+  provider: { '@id': ids.studio },
+  areaServed: [
+    { '@type': 'City', name: 'Grenoble' },
+    { '@type': 'AdministrativeArea', name: 'Isère' },
+  ],
+  url: `${studio.url}/services/${service.slug}/`,
+};
+---
+
+<Base
+  titre={service.titreSeo}
+  description={service.description}
+  schema={[
+    schemaService,
+    filAriane([
+      { nom: 'Accueil', url: '/' },
+      { nom: 'Services', url: '/services/' },
+      { nom: service.nom, url: `/services/${service.slug}/` },
+    ]),
+  ]}
+>
+  <EnTetePage surtitre="Services" titre={service.h1} chapeau={service.chapeau} />
+
+  {
+    visuel?.data.couverture && (
+      <div class="large visuel">
+        <Image src={visuel.data.couverture} alt={visuel.data.couvertureAlt ?? visuel.data.titre} widths={[800, 1400, 2000]} sizes="(max-width: 1200px) 100vw, 1180px" loading="eager" />
+      </div>
+    )
+  }
+
+  <section class="section">
+    <div class="etroit texte-courant contenu">
+      {
+        service.sections.map((s) => (
+          <>
+            <h2>{s.titre}</h2>
+            {s.paragraphes?.map((p) => <p>{p}</p>)}
+            {s.liste && (
+              <ul>
+                {s.liste.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+            )}
+          </>
+        ))
+      }
+      <h2>Honoraires</h2>
+      <p>
+        Premier rendez-vous gratuit, esquisse au forfait de 800 à 2 500 € HT, puis 10 à 15 % du montant HT des travaux pour une
+        mission complète. <a href="/honoraires/">Le détail des honoraires</a>.
+      </p>
+    </div>
+  </section>
+
+  {
+    projets.length > 0 && (
+      <section class="section pierre centre">
+        <div class="large">
+          <span class="trait" aria-hidden="true" />
+          <p class="surtitre">Projets</p>
+          <h2>Quelques réalisations</h2>
+          <ul class="grille">
+            {projets.map((p) => (
+              <li>
+                <ProjetCarte projet={p} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    questions.length > 0 && (
+      <section class="section">
+        <div class="etroit">
+          <p class="surtitre centre">Questions fréquentes</p>
+          {questions.map((q) => (
+            <div class="question">
+              <h3>{q.q}</h3>
+              <p>{q.r}</p>
+            </div>
+          ))}
+          <p class="centre plus">
+            <a class="lien-fleche" href="/questions-frequentes/">Toutes les questions</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section centre autres">
+    <div class="large">
+      <p class="surtitre">Autres services</p>
+      <ul>
+        {
+          autres.map((s) => (
+            <li>
+              <a href={`/services/${s.slug}/`}>{s.nom}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <AppelContact />
+</Base>
+
+<style>
+  .visuel :global(img) {
+    width: 100%;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+  }
+  .contenu h2:first-child {
+    margin-top: 0;
+  }
+  .grille {
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem 1.2rem;
+  }
+  .question {
+    border-top: 1px solid var(--trait);
+    padding-block: 1.6rem;
+  }
+  .question h3 {
+    margin-bottom: 0.5rem;
+  }
+  .question p {
+    margin: 0;
+  }
+  .plus {
+    margin-top: 1.5rem;
+  }
+  .autres ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem 2.5rem;
+  }
+  .autres a {
+    font-size: 1.15rem;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    color: var(--noir);
+  }
+  @media (max-width: 700px) {
+    .visuel :global(img) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
