@@ -108,7 +108,7 @@ export const services: Service[] = [
         ],
       },
     ],
-    projets: ['chateau-trois-chambres', 'mobilier-sur-mesure', 'appartement-haussmannien'],
+    projets: ['chateau-herbelon', 'mobilier-sur-mesure', 'appartement-haussmannien'],
     questions: [0, 5],
   },
 ];

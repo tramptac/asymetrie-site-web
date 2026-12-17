@@ -1,8 +1,9 @@
 ---
-# Nom du château et commune : ne pas les écrire tant que le client n'a pas donné son accord écrit (voir CLAUDE.md).
-titre: Trois chambres dans un château
-resume: "Rénovation de trois chambres dans un château, ancienne forteresse : lits et mezzanines sur mesure, anciennes grilles réemployées, planchers rénovés."
-typeBien: Chambres dans un château
+# Publication et nom du château validés par écrit par le propriétaire (17 décembre 2026).
+titre: Château d'Herbelon
+resume: "Trois chambres rénovées au château d'Herbelon, à Treffort (Isère) : lits et mezzanines sur mesure, anciennes grilles du château, planchers rénovés."
+lieu: Treffort, Isère
+typeBien: Chambres dans un château, ancienne forteresse
 couverture: ./apres-quatre-alcoves.jpg
 couvertureAlt: Deux lits en mezzanine de part et d'autre d'un pilier blanc, avec des garde-corps en grilles de fer anciennes et un lit en dessous de chacun
 photos:
@@ -63,14 +64,13 @@ photos:
   - image: ./detail-lavabo-papier-fleuri.jpg
     alt: Lavabo mural blanc et robinetterie dorée sous un miroir rond, à côté d'un papier peint fleuri sur fond sombre
     categorie: detail
-# Brouillon tant que le client n'a pas donné son accord pour la publication.
-brouillon: true
+brouillon: false
 ordre: 0
 ---
 
 ## Le lieu
 
-Un château, ancienne forteresse. Trois chambres sous de grosses poutres anciennes, avec des fenêtres à petits carreaux, des cheminées et de vieux planchers en bois.
+Le château d'Herbelon, à Treffort, en Isère. Une ancienne forteresse. Trois chambres sous de grosses poutres anciennes, avec des fenêtres à petits carreaux, des cheminées et de vieux planchers en bois.
 
 ## La demande
 
