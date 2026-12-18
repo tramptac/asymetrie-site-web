@@ -17,7 +17,7 @@ const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b
 >
   <section class="ouverture">
     <div class="cadre">
-      <Image src={bois} alt="" class="fond" widths={[960, 1600, 2400]} sizes="(max-width: 1240px) 100vw, 1180px" loading="eager" fetchpriority="high" />
+      <Image src={bois} alt="" class="fond" widths={[960, 1600, 2400]} sizes="100vw" loading="eager" fetchpriority="high" />
       <h1>
         <span class="marque">Asymetrie</span>
         <span class="sous">Architecture d'intérieur · Grenoble</span>
@@ -162,12 +162,17 @@ const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b
     place-items: center;
     overflow: hidden;
     background: var(--noir);
+    /* La photo reste immobile pendant que la page défile, comme sur le premier site.
+       clip-path limite la photo fixe au cadre (fonctionne aussi sur iPhone,
+       contrairement à background-attachment: fixed). */
+    clip-path: inset(0);
   }
   .fond {
-    position: absolute;
+    position: fixed;
     inset: 0;
-    width: 100%;
-    height: 100%;
+    width: 100vw;
+    height: 100vh;
+    height: 100lvh;
     object-fit: cover;
   }
   .cadre::before {

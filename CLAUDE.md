@@ -36,7 +36,7 @@ Tarifs, méthode et FAQ : `src/data/studio.ts`. Pages de services : `src/data/se
 
 ## Design
 
-Design épuré, dans l'esprit du premier site : fond blanc, police Raleway, intitulés en capitales espacées, sections centrées séparées par un trait vertical (`.trait`), photos carrées. Garder cette sobriété : pas de couleurs nouvelles, pas d'effets.
+Design épuré, dans l'esprit du premier site : fond blanc, police Raleway, intitulés en capitales espacées, sections centrées séparées par un trait vertical (`.trait`), photos carrées. Seul effet gardé du premier site : la photo de charbon de l'accueil reste fixe quand la page défile. Garder cette sobriété : pas de couleurs nouvelles, pas d'autres effets.
 
 ## Avant chaque envoi
 
